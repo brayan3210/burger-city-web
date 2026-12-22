@@ -121,8 +121,8 @@ export function CheckoutForm({ lines, settings, onSent }: { lines: CartLine[]; s
 
   const field = (k: keyof FormState, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}, optional = false) => (
     <div>
-      <label htmlFor={`f-${k}`} className="mb-1.5 block text-sm font-semibold text-cream">
-        {label} {optional && <span className="font-normal text-smoke">(opcional)</span>}
+      <label htmlFor={`f-${k}`} className="mb-1.5 block text-sm font-semibold text-cocoa">
+        {label} {optional && <span className="font-normal text-bark">(opcional)</span>}
       </label>
       <input
         id={`f-${k}`}
@@ -131,8 +131,8 @@ export function CheckoutForm({ lines, settings, onSent }: { lines: CartLine[]; s
         aria-invalid={!!errors[k]}
         aria-describedby={errors[k] ? `e-${k}` : undefined}
         className={clsx(
-          "h-12 w-full rounded-xl border bg-ink px-4 text-cream placeholder:text-smoke/60 focus:outline-none",
-          errors[k] ? "border-ketchup" : "border-line focus:border-gold",
+          "h-12 w-full rounded-xl border bg-white px-4 text-cocoa placeholder:text-bark/80 focus:outline-none",
+          errors[k] ? "border-ketchup" : "border-sand focus:border-ketchup",
         )}
         {...props}
       />
@@ -157,7 +157,7 @@ export function CheckoutForm({ lines, settings, onSent }: { lines: CartLine[]; s
         onClick={locate}
         className={clsx(
           "flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed px-4 text-sm font-semibold transition-colors",
-          form.locationUrl ? "border-[#25D366] text-[#25D366]" : "border-line text-smoke hover:border-gold hover:text-gold",
+          form.locationUrl ? "border-leaf text-leaf" : "border-sand text-bark hover:border-ketchup hover:text-ketchup-deep",
         )}
       >
         {locating ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : form.locationUrl ? <CheckCircle2 className="h-4 w-4" aria-hidden /> : <LocateFixed className="h-4 w-4" aria-hidden />}
@@ -165,10 +165,10 @@ export function CheckoutForm({ lines, settings, onSent }: { lines: CartLine[]; s
       </button>
 
       <fieldset>
-        <legend className="mb-2 text-sm font-semibold text-cream">Método de pago</legend>
+        <legend className="mb-2 text-sm font-semibold text-cocoa">Método de pago</legend>
         <div className="grid grid-cols-2 gap-2">
           {settings.paymentMethods.map((m) => (
-            <label key={m} className={clsx("flex min-h-11 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-colors", form.method === m ? "border-gold bg-gold/10 text-gold" : "border-line text-cream/80 hover:border-smoke")}>
+            <label key={m} className={clsx("flex min-h-11 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-colors", form.method === m ? "border-ketchup bg-mustard/20 text-ketchup-deep" : "border-sand text-cocoa/80 hover:border-bark")}>
               <input type="radio" name="method" value={m} checked={form.method === m} onChange={set("method")} className="sr-only" />
               {m}
             </label>
@@ -179,16 +179,16 @@ export function CheckoutForm({ lines, settings, onSent }: { lines: CartLine[]; s
       {form.method === "Efectivo" && field("cashAmount", "¿Con cuánto pagas?", { inputMode: "numeric", placeholder: "Ej.: 50000" }, true)}
 
       <div>
-        <label htmlFor="f-comments" className="mb-1.5 block text-sm font-semibold text-cream">
-          Comentarios <span className="font-normal text-smoke">(opcional)</span>
+        <label htmlFor="f-comments" className="mb-1.5 block text-sm font-semibold text-cocoa">
+          Comentarios <span className="font-normal text-bark">(opcional)</span>
         </label>
-        <textarea id="f-comments" rows={2} value={form.comments} onChange={set("comments")} className="w-full resize-none rounded-xl border border-line bg-ink px-4 py-3 text-cream focus:border-gold focus:outline-none" />
+        <textarea id="f-comments" rows={2} value={form.comments} onChange={set("comments")} className="w-full resize-none rounded-xl border border-sand bg-white px-4 py-3 text-cocoa focus:border-ketchup focus:outline-none" />
       </div>
 
-      <button type="submit" className="flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-2xl bg-[#25D366] px-6 text-lg font-extrabold text-ink shadow-lg shadow-[#25D366]/25 transition-transform hover:-translate-y-0.5">
+      <button type="submit" className="flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-2xl bg-whatsapp px-6 text-lg font-extrabold text-ink shadow-lg shadow-whatsapp/25 transition-transform hover:-translate-y-0.5">
         <WhatsAppIcon className="h-6 w-6" /> Enviar pedido · {formatCOP(total)}
       </button>
-      <p className="text-center text-xs text-smoke">{settings.deliveryNote}</p>
+      <p className="text-center text-xs text-bark">{settings.deliveryNote}</p>
     </form>
   );
 }

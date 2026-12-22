@@ -23,5 +23,12 @@ export const siteConfig = {
   },
 } as const;
 
-export const mapsUrl = (address: string) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${siteConfig.name} ${address}`)}`;
+export const mapsUrl = (address: string) => `https://www.google.com/maps/search/?api=1&query=${mapsQuery(address)}`;
+
+/** Mapa incrustado de Google; no necesita clave. */
+export const mapsEmbedUrl = (address: string) => `https://www.google.com/maps?q=${mapsQuery(address)}&z=17&output=embed`;
+
+/** Con el departamento y el país, Maps encuentra el local y no otro municipio. */
+function mapsQuery(address: string) {
+  return encodeURIComponent(`${siteConfig.name}, ${address}, Cundinamarca, Colombia`);
+}

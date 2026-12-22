@@ -10,13 +10,10 @@ export const metadata: Metadata = {
 export default async function MenuPage() {
   const [menu, settings] = await Promise.all([getPublicMenu(), getStoreSettings()]);
   return (
-    <div className="pb-24 pt-24 sm:pt-28">
+    <div className="pb-24 pt-10 sm:pt-14">
       <header className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
-        <p className="font-script text-3xl text-gold">Nuestra carta</p>
-        <h1 className="font-display text-4xl uppercase leading-none sm:text-6xl">
-          Arma tu <span className="text-ketchup">pedido</span>
-        </h1>
-        <p className="mt-4 max-w-xl text-smoke">
+        <h1 className="font-display text-4xl leading-[1.05] sm:text-6xl">Arma tu pedido</h1>
+        <p className="mt-4 max-w-xl text-bark">
           Elige, personaliza y envía. Te llega a WhatsApp con todo escrito. {settings.deliveryNote}
         </p>
       </header>
