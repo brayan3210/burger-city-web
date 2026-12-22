@@ -1,12 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Search, X } from "lucide-react";
 import clsx from "clsx";
 import type { Menu } from "@/domain/menu";
+import { categoryArt } from "@/config/category-art";
 import { CategoryIcon } from "@/components/ui/category-icon";
-import { ProductCard } from "./product-card";
+import { ProductRow } from "./product-row";
 
 const normalize = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
@@ -51,9 +53,9 @@ export function MenuView({ menu }: { menu: Menu }) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6">
-      <div className="sticky top-16 z-30 -mx-4 border-b border-line/60 bg-ink/90 px-4 py-3 backdrop-blur-md sm:top-20 sm:-mx-6 sm:px-6">
+      <div className="sticky top-16 z-30 -mx-4 border-b border-sand/60 bg-paper/95 px-4 py-3 backdrop-blur-md sm:top-20 sm:-mx-6 sm:px-6">
         <div className="relative mb-3">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-smoke" aria-hidden />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-bark" aria-hidden />
           <label htmlFor="menu-search" className="sr-only">
             Buscar en el menú
           </label>
@@ -63,10 +65,10 @@ export function MenuView({ menu }: { menu: Menu }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar: tocineta, alitas, patacón…"
-            className="h-12 w-full rounded-full border border-line bg-char pl-12 pr-12 text-cream placeholder:text-smoke/70 focus:border-gold focus:outline-none"
+            className="h-12 w-full rounded-full border border-sand bg-white pl-12 pr-12 text-cocoa placeholder:text-bark/80 focus:border-ketchup focus:outline-none"
           />
           {query && (
-            <button type="button" onClick={() => setQuery("")} aria-label="Limpiar búsqueda" className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 cursor-pointer place-items-center rounded-full text-smoke hover:text-gold">
+            <button type="button" onClick={() => setQuery("")} aria-label="Limpiar búsqueda" className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 cursor-pointer place-items-center rounded-full text-bark hover:text-ketchup-deep">
               <X className="h-4 w-4" aria-hidden />
             </button>
           )}
@@ -79,11 +81,11 @@ export function MenuView({ menu }: { menu: Menu }) {
               data-slug={c.slug}
               className={clsx(
                 "relative flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors",
-                active === c.slug ? "border-gold text-ink" : "border-line text-cream/80 hover:border-smoke",
+                active === c.slug ? "border-ketchup text-ink" : "border-sand text-cocoa/80 hover:border-bark",
               )}
             >
               {active === c.slug && (
-                <motion.span layoutId="chip-active" className="gold-band absolute inset-0 -z-0 rounded-full" transition={{ type: "spring", stiffness: 400, damping: 34 }} />
+                <motion.span layoutId="chip-active" className="absolute inset-0 -z-0 bg-mustard rounded-full" transition={{ type: "spring", stiffness: 400, damping: 34 }} />
               )}
               <CategoryIcon icon={c.icon} className="relative h-4 w-4" />
               <span className="relative whitespace-nowrap">
@@ -96,22 +98,22 @@ export function MenuView({ menu }: { menu: Menu }) {
       </div>
 
       {sections.length === 0 && (
-        <p className="py-24 text-center text-smoke">
+        <p className="py-24 text-center text-bark">
           No encontramos «{query}». Prueba con otra palabra o escríbenos por WhatsApp.
         </p>
       )}
 
       {sections.map(({ category, products }) => (
         <section key={category.id} id={category.slug} aria-labelledby={`h-${category.slug}`} className="scroll-mt-48 pt-14">
-          <div className="mb-8 flex items-center gap-4">
-            <h2 id={`h-${category.slug}`} className="gold-band inline-flex items-center gap-3 rounded-r-full py-2 pl-4 pr-10 font-display text-2xl uppercase sm:text-3xl" style={{ clipPath: "polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%)" }}>
-              {category.name}
+          <div className="mb-6 flex items-center gap-4">
+            <Image src={categoryArt[category.icon].image} alt="" width={80} height={80} className="h-16 w-16 rounded-full object-cover sm:h-20 sm:w-20" />
+            <h2 id={`h-${category.slug}`} className="font-display text-3xl leading-tight sm:text-4xl">
+              {category.name} {category.tagline && <span className="font-script text-ketchup">{category.tagline.toLowerCase()}</span>}
             </h2>
-            {category.tagline && <span className="font-script text-2xl text-ketchup sm:text-3xl">{category.tagline}</span>}
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {products.map((p, i) => (
-              <ProductCard key={p.id} product={p} category={category} index={i} />
+          <div className="grid gap-4 md:grid-cols-2">
+            {products.map((p) => (
+              <ProductRow key={p.id} product={p} />
             ))}
           </div>
         </section>

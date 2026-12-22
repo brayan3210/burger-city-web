@@ -13,7 +13,7 @@ Además hay un **panel administrativo** (fase 2) para cambiar precios, productos
 | Tema | Decisión | Por qué |
 |---|---|---|
 | Framework | **Next.js 16 (App Router) + TypeScript + React 19** | Una sola base de código para la web pública (SSG/ISR, SEO) y el admin (rutas protegidas + Server Actions). Laravel no corre de forma nativa en Vercel y necesitaría hosting PHP pagado. Un React SPA solo no tiene SEO ni backend. |
-| Estilos | **Tailwind CSS v4** con tokens de marca en `globals.css` (`@theme`) | Los tokens salen de la carta: madera negra, dorado, rojo kétchup y amarillo mostaza. |
+| Estilos | **Tailwind CSS v4** con tokens de marca en `globals.css` (`@theme`) | Web pública clara (`paper`, `cocoa`, `bark`, `sand`) con mostaza y rojo kétchup. El panel conserva el tema oscuro (`ink`, `char`, `gold`). |
 | Animación | **motion** (Framer Motion) + **Lenis** (scroll suave) | Entradas al hacer scroll, parallax del hero, hojas con spring y layoutId en los chips. Se respeta `prefers-reduced-motion` (MotionConfig + CSS). |
 | Estado del carrito | **Zustand** con `persist` en localStorage | El carrito sobrevive a recargas y no necesita servidor. |
 | Pedido | **Enlace `wa.me` con el texto codificado** | Es gratis, no pide aprobación de Meta y abre el WhatsApp del cliente con el mensaje listo para el número del local. La WhatsApp Cloud API **no sirve aquí**: envía desde el número del negocio hacia el cliente, exige verificar el negocio y cobra por conversación. |
@@ -35,8 +35,8 @@ src/
     menu-repository.ts         ← puerto MenuRepository + SeedMenuRepository
     seed.ts                    ← carta completa transcrita (fuente de la fase 1 y seed de la fase 2)
   features/
-    home/                      ← hero, marquee, categorías, cómo pedir, ubicación
-    menu/                      ← MenuView (buscador + chips sticky), ProductCard, ProductSheet
+    home/                      ← hero, marquee, cifras, categorías, favoritos, cómo pedir, ubicación
+    menu/                      ← MenuView (buscador + chips sticky), ProductRow, ProductCard, ProductSheet
     cart/                      ← store de Zustand
     checkout/                  ← CartDrawer (3 pasos) + CheckoutForm
   components/layout|ui/        ← navbar, footer, providers, íconos
@@ -54,8 +54,10 @@ Reglas:
 
 ## 3. Estado actual (fase 1 lista)
 
-- [x] Home: hero animado (palabra rotativa, hamburguesa con parallax y flotación, rayos girando, sello circular), cinta dorada infinita, grilla de categorías, favoritos, «Cómo pedir» con línea animada y bloque de ubicación.
-- [x] /menu: buscador sin tildes, chips sticky con indicador animado y scroll-spy, secciones con banda dorada al estilo de la carta.
+- [x] Home (v0.3.0, sobre la estructura de dulcesenderogirardot.com): telón de entrada, portada a sangre con foto y palabra rotativa, cinta roja, cifras reales de la carta, mosaico de categorías con fotos (une las de la misma familia), carrusel de favoritos, tres pasos con borde de queso fundido y ubicación con mapa.
+- [x] /menu: buscador sin tildes, chips sticky con scroll-spy y platos en filas (`ProductRow`) que se ven completos con o sin foto.
+- [x] Ritmo de animación único en `src/lib/motion.ts`.
+- [ ] **Las fotos son de referencia, generadas con IA.** Hay que cambiarlas por las reales antes de publicar: productos desde el panel, categorías en `src/config/category-art.ts` y portada en Ajustes.
 - [x] Hoja de producto: presentación (Sencilla / Con papa / Papa y gaseosa), cantidad y nota para la cocina.
 - [x] Carrito lateral: editar, quitar y ver subtotal. Barra flotante en móvil.
 - [x] Checkout: nombre, celular, dirección, barrio, referencia, **compartir ubicación (GPS → enlace de Maps)**, método de pago, «¿con cuánto pagas?» con cálculo de cambio y comentarios. Valida en línea y guarda los datos del cliente en el dispositivo.

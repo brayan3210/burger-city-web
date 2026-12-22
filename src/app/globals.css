@@ -17,6 +17,14 @@
   --color-mustard: #f7b500;
   --color-cream: #f7f1e6;
   --color-smoke: #b9b1a4;
+  --color-whatsapp: #25d366;
+
+  /* Web pública: fondo claro. */
+  --color-paper: #fff8ea;
+  --color-cocoa: #2b1610;
+  --color-bark: #6a5244;
+  --color-sand: #e6d8c0;
+  --color-leaf: #117a3d;
 
   --font-display: "Alfa Slab One", ui-serif, Georgia, serif;
   --font-script: "Kaushan Script", cursive;
@@ -36,6 +44,21 @@ body {
   color: var(--color-cream);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* La web pública es clara; el panel conserva el tema oscuro. */
+html:has(.site),
+html:has(.site) body {
+  background: var(--color-paper);
+  color: var(--color-cocoa);
+  color-scheme: light;
+}
+.site :focus-visible {
+  outline: 3px solid var(--color-ketchup);
+}
+.site :is(section, footer, header).bg-ink :focus-visible,
+.site .bg-ketchup-deep :focus-visible {
+  outline-color: white;
 }
 
 /* Lenis */
@@ -59,29 +82,6 @@ html.lenis body {
     radial-gradient(120% 80% at 50% 0%, rgba(233, 185, 73, 0.07), transparent 60%);
 }
 
-/* Banda dorada metálica (los títulos de la carta). */
-.gold-band {
-  background: linear-gradient(100deg, #8a6420 0%, #e9b949 22%, #fff0bd 40%, #e9b949 58%, #a97a26 80%, #e9b949 100%);
-  background-size: 200% 100%;
-  color: var(--color-ink);
-}
-
-.gold-text {
-  background: linear-gradient(100deg, #b8862b, #f6dc95 35%, #e9b949 60%, #b8862b);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-
 :focus-visible {
   outline: 2px solid var(--color-gold);
   outline-offset: 3px;
@@ -95,7 +95,87 @@ html.lenis body {
   scrollbar-width: none;
 }
 
+/* Telón de entrada, transición entre páginas y brillo de los botones principales. */
+.intro {
+  pointer-events: none;
+  animation: intro-up 0.6s 0.95s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+.intro-logo {
+  animation: intro-drop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.intro-bar {
+  animation: intro-fill 0.85s ease-out both;
+}
+@keyframes intro-up {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+@keyframes intro-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-70px) rotate(-10deg) scale(0.8);
+  }
+}
+@keyframes intro-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.page-in {
+  animation: page-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.slow-zoom {
+  animation: slow-zoom 18s ease-out forwards;
+}
+@keyframes slow-zoom {
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.5) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: shine 3.6s 2s ease-in-out infinite;
+}
+@keyframes shine {
+  30%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .intro,
+  .btn-shine::after {
+    display: none;
+  }
   *,
   *::before,
   *::after {

@@ -1,76 +1,60 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "motion/react";
-import { Flame, Plus, Star } from "lucide-react";
-import { minPrice, type Category, type Product } from "@/domain/menu";
+import { Plus } from "lucide-react";
+import { minPrice, type Product } from "@/domain/menu";
 import { formatCOP } from "@/domain/money";
-import { CategoryIcon } from "@/components/ui/category-icon";
+import { easeOut } from "@/lib/motion";
+import { ProductPhoto } from "@/components/ui/product-photo";
+import { Tilt } from "@/components/ui/tilt";
+import { ProductBadges } from "./product-badges";
+import { ProductPrice } from "./product-price";
 import { useProductSheet } from "./product-sheet-store";
 
-export function ProductCard({ product, category, index = 0 }: { product: Product; category?: Category; index?: number }) {
+interface Props {
+  product: Product;
+  /** Foto de referencia si el producto aún no tiene la suya. Sin ninguna, la tarjeta es solo texto. */
+  fallbackImage?: string;
+  index?: number;
+}
+
+export function ProductCard({ product, fallbackImage, index = 0 }: Props) {
   const show = useProductSheet((s) => s.show);
-  const hasOptions = product.variants.length > 1;
+  const image = product.image ?? fallbackImage;
 
   return (
     <motion.article
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.55, delay: (index % 6) * 0.06, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative"
+      transition={{ duration: 0.55, delay: (index % 6) * 0.05, ease: easeOut }}
+      className="h-full"
     >
-      <button
-        type="button"
-        onClick={() => show(product)}
-        className="flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-line bg-char text-left transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_18px_50px_-20px_rgba(233,185,73,0.45)]"
-        aria-label={`${product.name}, desde ${formatCOP(minPrice(product))}. Ver opciones`}
-      >
-        <div className="relative aspect-[4/3] overflow-hidden bg-coal">
-          {product.image ? (
-            <Image
-              src={product.image}
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-              className="object-contain p-4 transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-3"
-            />
-          ) : (
-            <div className="wood grid h-full place-items-center">
-              <div className="grid h-24 w-24 place-items-center rounded-full border border-gold/30 bg-ink/60 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
-                <CategoryIcon icon={category?.icon ?? "burger"} className="h-11 w-11 text-gold" />
-              </div>
-            </div>
-          )}
-          <div className="absolute left-3 top-3 flex gap-1.5">
-            {product.badges?.includes("picante") && (
-              <span className="flex items-center gap-1 rounded-full bg-ketchup px-2.5 py-1 text-xs font-bold text-white">
-                <Flame className="h-3.5 w-3.5" aria-hidden /> Picante
-              </span>
-            )}
-            {product.badges?.includes("favorito") && (
-              <span className="flex items-center gap-1 rounded-full bg-gold px-2.5 py-1 text-xs font-bold text-ink">
-                <Star className="h-3.5 w-3.5" aria-hidden /> Favorito
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="flex flex-1 flex-col gap-2 p-5">
-          {category?.tagline && <span className="font-script text-lg leading-none text-ketchup">{category.tagline}</span>}
-          <h3 className="font-display text-xl uppercase leading-tight text-cream">{product.name}</h3>
-          <p className="line-clamp-3 text-sm leading-relaxed text-smoke">{product.description}</p>
-          <div className="mt-auto flex items-end justify-between pt-3">
-            <div>
-              {hasOptions && <span className="block text-xs uppercase tracking-wider text-smoke">Desde</span>}
-              <span className="font-display text-2xl text-gold">{formatCOP(minPrice(product))}</span>
-            </div>
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-ketchup text-white transition-all duration-300 group-hover:rotate-90 group-hover:bg-gold group-hover:text-ink">
-              <Plus className="h-5 w-5" aria-hidden />
+      <Tilt className="h-full">
+        <button
+          type="button"
+          onClick={() => show(product)}
+          aria-label={`${product.name}, desde ${formatCOP(minPrice(product))}. Ver opciones`}
+          className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-3xl bg-white text-left text-cocoa shadow-lg shadow-cocoa/10 transition-shadow duration-300 hover:shadow-xl hover:shadow-cocoa/20"
+        >
+          {image && (
+            <span className="relative block aspect-[4/3] w-full overflow-hidden bg-mustard">
+              <ProductPhoto src={image} sizes="(min-width: 640px) 320px, 80vw" className="transition-transform duration-500 ease-out-expo group-hover:scale-105" />
             </span>
-          </div>
-        </div>
-      </button>
+          )}
+          <span className="flex flex-1 flex-col gap-2 p-5">
+            <ProductBadges badges={product.badges} />
+            <h3 className="font-display text-xl leading-tight">{product.name}</h3>
+            <span className="line-clamp-3 leading-relaxed text-bark">{product.description}</span>
+            <span className="mt-auto flex items-center justify-between pt-3">
+              <ProductPrice product={product} />
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-mustard text-ink transition-transform duration-300 group-hover:rotate-90">
+                <Plus className="h-5 w-5" aria-hidden />
+              </span>
+            </span>
+          </span>
+        </button>
+      </Tilt>
     </motion.article>
   );
 }

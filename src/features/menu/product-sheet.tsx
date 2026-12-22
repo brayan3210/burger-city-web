@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Minus, Plus, X } from "lucide-react";
 import clsx from "clsx";
+import { ProductPhoto } from "@/components/ui/product-photo";
 import { formatCOP } from "@/domain/money";
 import { useCart } from "@/features/cart/cart-store";
 import type { Product } from "@/domain/menu";
@@ -58,15 +58,15 @@ function SheetContent({ product, onClose: hide }: { product: Product; onClose: (
             exit={{ y: "100%", opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 32 }}
             data-lenis-prevent
-            className="relative max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-line bg-char sm:max-w-lg sm:rounded-3xl"
+            className="relative max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-sand bg-white sm:max-w-lg sm:rounded-3xl"
           >
-            <div className={clsx("wood relative overflow-hidden", product.image ? "h-48" : "h-16")}>
-              {product.image && <Image src={product.image} alt="" fill sizes="512px" className="object-contain p-4" />}
+            <div className={clsx("relative overflow-hidden", product.image ? "h-52 bg-mustard" : "h-14")}>
+              {product.image && <ProductPhoto src={product.image} sizes="512px" />}
               <button
                 type="button"
                 onClick={hide}
                 aria-label="Cerrar"
-                className="absolute right-3 top-3 grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-ink/80 text-cream hover:text-gold"
+                className="absolute right-3 top-3 grid h-11 w-11 cursor-pointer place-items-center rounded-full bg-white text-cocoa hover:text-ketchup-deep"
               >
                 <X className="h-5 w-5" aria-hidden />
               </button>
@@ -74,29 +74,29 @@ function SheetContent({ product, onClose: hide }: { product: Product; onClose: (
 
             <div className="space-y-6 p-6">
               <div>
-                <h2 id="sheet-title" className="font-display text-2xl uppercase text-cream">
+                <h2 id="sheet-title" className="font-display text-2xl text-cocoa">
                   {product.name}
                 </h2>
-                <p className="mt-2 leading-relaxed text-smoke">{product.description}</p>
+                <p className="mt-2 leading-relaxed text-bark">{product.description}</p>
               </div>
 
               {product.variants.length > 1 && (
                 <fieldset>
-                  <legend className="mb-3 text-sm font-bold uppercase tracking-widest text-gold">Elige tu opción</legend>
+                  <legend className="mb-3 text-sm font-bold text-ketchup-deep">Elige tu opción</legend>
                   <div className="grid gap-2">
                     {product.variants.map((v) => (
                       <label
                         key={v.id}
                         className={clsx(
                           "flex min-h-12 cursor-pointer items-center justify-between rounded-2xl border px-4 transition-colors",
-                          v.id === variant.id ? "border-gold bg-gold/10" : "border-line hover:border-smoke",
+                          v.id === variant.id ? "border-ketchup bg-mustard/20" : "border-sand hover:border-bark",
                         )}
                       >
                         <span className="flex items-center gap-3">
-                          <input type="radio" name="variant" value={v.id} checked={v.id === variant.id} onChange={() => setVariantId(v.id)} className="h-4 w-4 accent-[#e9b949]" />
+                          <input type="radio" name="variant" value={v.id} checked={v.id === variant.id} onChange={() => setVariantId(v.id)} className="h-4 w-4 accent-ketchup" />
                           <span className="font-semibold">{v.label}</span>
                         </span>
-                        <span className="font-bold text-gold">{formatCOP(v.price)}</span>
+                        <span className="font-bold text-ketchup-deep">{formatCOP(v.price)}</span>
                       </label>
                     ))}
                   </div>
@@ -104,8 +104,8 @@ function SheetContent({ product, onClose: hide }: { product: Product; onClose: (
               )}
 
               <div>
-                <label htmlFor="note" className="mb-2 block text-sm font-bold uppercase tracking-widest text-gold">
-                  Nota para la cocina <span className="font-normal normal-case tracking-normal text-smoke">(opcional)</span>
+                <label htmlFor="note" className="mb-2 block text-sm font-bold text-ketchup-deep">
+                  Nota para la cocina <span className="font-normal normal-case tracking-normal text-bark">(opcional)</span>
                 </label>
                 <textarea
                   id="note"
@@ -114,19 +114,19 @@ function SheetContent({ product, onClose: hide }: { product: Product; onClose: (
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Ej.: sin cebolla, salsas aparte"
-                  className="w-full resize-none rounded-2xl border border-line bg-ink px-4 py-3 text-cream placeholder:text-smoke/60 focus:border-gold focus:outline-none"
+                  className="w-full resize-none rounded-2xl border border-sand bg-white px-4 py-3 text-cocoa placeholder:text-bark/80 focus:border-ketchup focus:outline-none"
                 />
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="flex items-center rounded-full border border-line" role="group" aria-label="Cantidad">
-                  <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Quitar uno" className="grid h-12 w-12 cursor-pointer place-items-center hover:text-gold">
+                <div className="flex items-center rounded-full border border-sand" role="group" aria-label="Cantidad">
+                  <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Quitar uno" className="grid h-12 w-12 cursor-pointer place-items-center hover:text-ketchup-deep">
                     <Minus className="h-4 w-4" aria-hidden />
                   </button>
                   <span className="w-8 text-center text-lg font-bold" aria-live="polite">
                     {qty}
                   </span>
-                  <button type="button" onClick={() => setQty((q) => Math.min(20, q + 1))} aria-label="Agregar uno" className="grid h-12 w-12 cursor-pointer place-items-center hover:text-gold">
+                  <button type="button" onClick={() => setQty((q) => Math.min(20, q + 1))} aria-label="Agregar uno" className="grid h-12 w-12 cursor-pointer place-items-center hover:text-ketchup-deep">
                     <Plus className="h-4 w-4" aria-hidden />
                   </button>
                 </div>
