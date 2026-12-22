@@ -1,7 +1,7 @@
 <div align="center">
   <img src="public/brand/logo.png" alt="Burger City" width="160">
   <h1>Burger City Girardot</h1>
-  <p>Web de pedidos a domicilio: el cliente arma su pedido y llega escrito al WhatsApp del local.</p>
+  <p>Web de pedidos a domicilio y para recoger: el cliente arma su pedido y llega escrito al WhatsApp del local.</p>
   <p>Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Supabase</p>
 </div>
 
@@ -13,6 +13,7 @@
 
 - Ve la carta completa, con buscador que ignora tildes y categorías que se resaltan al bajar.
 - Elige presentación (sencilla, con papa, papa y gaseosa), cantidad y nota para la cocina.
+- Pide a domicilio o para recoger en el local.
 - Escribe sus datos o comparte la ubicación, y el pedido se abre en WhatsApp ya redactado, con código, subtotal y cambio.
 - El carrito sobrevive a recargas y se pone al día si cambian los precios.
 
@@ -20,7 +21,7 @@
 
 - Cambia un precio en la misma fila, o marca un producto como agotado con un toque.
 - Crea, edita, ordena y borra productos y categorías. Las fotos se comprimen solas antes de subir.
-- Edita WhatsApp, dirección, horario, medios de pago y la foto de portada.
+- Edita WhatsApp, dirección, horario, medios de pago, datos de Nequi, recogida en el local y la foto de portada.
 - Con el interruptor «Cerrado» la carta se sigue viendo, pero no se pueden enviar pedidos.
 
 No se procesan pagos en línea.

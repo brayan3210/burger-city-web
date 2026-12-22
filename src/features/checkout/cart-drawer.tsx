@@ -35,7 +35,7 @@ export function CartDrawer({ settings, catalog }: { settings: StoreSettings; cat
     setTimeout(() => setStep((s) => (s === "sent" ? "cart" : s)), 400);
   };
 
-  const titles: Record<Step, string> = { cart: "Tu pedido", details: "Datos de entrega", sent: "¡Pedido listo!" };
+  const titles: Record<Step, string> = { cart: "Tu pedido", details: "Datos del pedido", sent: "¡Pedido listo!" };
 
   return (
     <>
@@ -127,7 +127,7 @@ export function CartDrawer({ settings, catalog }: { settings: StoreSettings; cat
                         <PartyPopper className="h-16 w-16 text-ketchup-deep" aria-hidden />
                       </motion.div>
                       <p className="font-display text-2xl">Ya casi</p>
-                      <p className="max-w-xs text-bark">Se abrió WhatsApp con tu pedido escrito. Solo presiona <strong className="text-cocoa">Enviar</strong> y te confirmamos el domicilio.</p>
+                      <p className="max-w-xs text-bark">Se abrió WhatsApp con tu pedido escrito. Solo presiona <strong className="text-cocoa">Enviar</strong> y te confirmamos el pedido.</p>
                       <button
                         type="button"
                         onClick={() => {

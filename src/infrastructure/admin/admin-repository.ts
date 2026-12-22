@@ -181,6 +181,10 @@ export async function saveSettings(input: SettingsInput) {
         hours: input.hours,
         payment_methods: input.paymentMethods,
         delivery_note: input.deliveryNote,
+        accepts_pickup: input.acceptsPickup,
+        pickup_note: input.pickupNote,
+        nequi_number: input.nequi?.number ?? null,
+        nequi_name: input.nequi?.name || null,
         is_open: input.isOpen,
         hero_image_path: input.heroImagePath,
       })

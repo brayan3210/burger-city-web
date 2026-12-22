@@ -28,7 +28,7 @@ export default async function HomePage() {
       />
       <CategoriesGrid tiles={tiles} />
       <Favorites products={menu.products.filter((p) => p.featured)} categories={menu.categories} />
-      <HowToOrder />
+      <HowToOrder acceptsPickup={settings.acceptsPickup} />
       <Location settings={settings} />
     </>
   );
