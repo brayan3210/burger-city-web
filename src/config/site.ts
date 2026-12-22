@@ -14,7 +14,7 @@ export const siteConfig = {
   address: "Carrera 10 #24 Esquina, Girardot",
   // TODO(confirmar con el local): horario real y medios de pago aceptados.
   hours: [{ days: "Lunes a domingo", time: "12:00 m. – 10:00 p. m." }],
-  paymentMethods: ["Efectivo", "Nequi", "Daviplata", "Transferencia"] as const,
+  paymentMethods: ["Efectivo", "Nequi"] as const,
   deliveryNote: "El valor del domicilio se confirma por WhatsApp según tu barrio.",
   /** Texto corto que va en el mensaje de WhatsApp. */
   deliveryMessageNote: "por confirmar según el barrio",

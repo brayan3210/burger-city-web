@@ -172,7 +172,7 @@ create table admins (user_id uuid primary key references auth.users(id));
 
 ## 6. Pendientes por confirmar con el local
 - Horario real (`site.ts` dice 12:00–10:00 p. m., tomado de un directorio en línea).
-- Medios de pago que aceptan y si Nequi o Daviplata tienen número propio para incluirlo en el mensaje.
+- Medios de pago a domicilio: **Efectivo y Nequi** (confirmado el 22/12/2026). Falta el número de Nequi, si quieren incluirlo en el mensaje.
 - Costo del domicilio por barrio (si quieren mostrarlo).
 - Sabores de los jugos naturales.
 - Fotos reales de los productos y del local.

@@ -99,5 +99,5 @@ from carta join public.products p on p.slug = e->>0, jsonb_array_elements(e->8) 
 
 insert into public.settings (whatsapp, address, hours, payment_methods, delivery_note)
 select s->>'whatsapp', s->>'address', s->'hours', array(select jsonb_array_elements_text(s->'payment_methods')), s->>'delivery_note'
-from (select $j${"whatsapp":"573143886602","address":"Carrera 10 #24 Esquina, Girardot","hours":[{"days":"Lunes a domingo","time":"12:00 m. – 10:00 p. m."}],"payment_methods":["Efectivo","Nequi","Daviplata","Transferencia"],"delivery_note":"El valor del domicilio se confirma por WhatsApp según tu barrio."}$j$::jsonb s) x;
+from (select $j${"whatsapp":"573143886602","address":"Carrera 10 #24 Esquina, Girardot","hours":[{"days":"Lunes a domingo","time":"12:00 m. – 10:00 p. m."}],"payment_methods":["Efectivo","Nequi"],"delivery_note":"El valor del domicilio se confirma por WhatsApp según tu barrio."}$j$::jsonb s) x;
 end $seed$;
