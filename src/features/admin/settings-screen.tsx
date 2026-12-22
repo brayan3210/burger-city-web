@@ -22,6 +22,10 @@ export function SettingsScreen({ settings }: { settings: AdminSettings }) {
     deliveryNote: settings.deliveryNote,
     hours: settings.hours,
     paymentMethods: settings.paymentMethods,
+    acceptsPickup: settings.acceptsPickup,
+    pickupNote: settings.pickupNote,
+    nequiNumber: settings.nequi ? formatPhone(settings.nequi.number) : "",
+    nequiName: settings.nequi?.name ?? "",
     heroImagePath: settings.heroImagePath,
   });
   const set = (patch: Partial<typeof form>) => {
@@ -30,6 +34,11 @@ export function SettingsScreen({ settings }: { settings: AdminSettings }) {
   };
   const replace = <T,>(list: T[], i: number, value: T) => list.map((x, n) => (n === i ? value : x));
   const without = <T,>(list: T[], i: number) => list.filter((_, n) => n !== i);
+  const submit = () => {
+    const { nequiNumber, nequiName, ...rest } = form;
+    const hasNequi = nequiNumber.trim() || nequiName.trim();
+    save(() => saveSettingsAction({ ...rest, nequi: hasNequi ? { number: nequiNumber, name: nequiName } : undefined }), () => setSaved(true));
+  };
   // El interruptor se guarda al instante, con los demás datos como están en la base.
   const toggleOpen = (isOpen: boolean) => {
     const before = form.isOpen;
@@ -55,6 +64,13 @@ export function SettingsScreen({ settings }: { settings: AdminSettings }) {
         <Field label="Dirección" value={form.address} maxLength={120} onChange={(e) => set({ address: e.target.value })} />
         <Field label="Nota del domicilio" className="sm:col-span-2" value={form.deliveryNote} maxLength={160} onChange={(e) => set({ deliveryNote: e.target.value })} />
       </div>
+
+      <section className="space-y-3">
+        <Switch checked={form.acceptsPickup} onChange={(acceptsPickup) => set({ acceptsPickup })} label="Permitir recoger en el local" />
+        {form.acceptsPickup && (
+          <Field label="Nota para quien recoge" value={form.pickupNote} maxLength={160} onChange={(e) => set({ pickupNote: e.target.value })} />
+        )}
+      </section>
 
       <fieldset>
         <legend className="mb-1.5 text-sm font-semibold">Horario</legend>
@@ -91,12 +107,21 @@ export function SettingsScreen({ settings }: { settings: AdminSettings }) {
         </button>
       </fieldset>
 
+      <fieldset>
+        <legend className="text-sm font-semibold">Datos de Nequi</legend>
+        <p className="mb-3 text-sm text-smoke">El cliente los ve al elegir Nequi. Si los dejas vacíos, no se muestran.</p>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field label="Número de Nequi" inputMode="tel" placeholder="300 000 0000" value={form.nequiNumber} maxLength={20} onChange={(e) => set({ nequiNumber: e.target.value })} />
+          <Field label="A nombre de (opcional)" value={form.nequiName} maxLength={60} onChange={(e) => set({ nequiName: e.target.value })} />
+        </div>
+      </fieldset>
+
       <ImageField label="Foto principal de la portada" url={form.heroImagePath ? settings.heroImage : undefined} onChange={(heroImagePath) => set({ heroImagePath })} />
-      <p className="-mt-5 text-sm text-smoke">Queda mejor una foto sin fondo (PNG). Si no hay, se usa la hamburguesa de siempre.</p>
+      <p className="-mt-5 text-sm text-smoke">Queda mejor una foto horizontal con la comida a la derecha. Si no hay, se usa la de siempre.</p>
 
       <div className="sticky bottom-0 -mx-4 space-y-3 border-t border-line bg-ink px-4 py-4">
         <ErrorText>{error}</ErrorText>
-        <PrimaryButton pending={pending} onClick={() => save(() => saveSettingsAction(form), () => setSaved(true))} className="w-full">
+        <PrimaryButton pending={pending} onClick={submit} className="w-full">
           {saved ? (
             <>
               <Check className="h-4 w-4" aria-hidden /> Guardado

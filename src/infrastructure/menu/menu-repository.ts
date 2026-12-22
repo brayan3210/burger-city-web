@@ -31,6 +31,8 @@ export const seedSettings: StoreSettings = {
   hours: siteConfig.hours.map((h) => ({ ...h })),
   paymentMethods: [...siteConfig.paymentMethods],
   deliveryNote: siteConfig.deliveryNote,
+  acceptsPickup: true,
+  pickupNote: siteConfig.pickupNote,
   isOpen: true,
 };
 

@@ -22,12 +22,22 @@ export const refreshLines = (lines: CartLine[], catalog: Catalog): CartLine[] =>
 export interface Customer {
   name: string;
   phone: string;
-  address: string;
-  neighborhood: string;
-  reference?: string;
-  /** Enlace de Google Maps si el cliente compartió su ubicación. */
-  locationUrl?: string;
 }
+
+/** Cómo recibe el cliente su pedido. */
+export type Fulfillment =
+  | {
+      type: "delivery";
+      address: string;
+      neighborhood: string;
+      reference?: string;
+      /** Enlace de Google Maps si el cliente compartió su ubicación. */
+      locationUrl?: string;
+    }
+  | { type: "pickup" };
+
+/** Al recoger, el cliente puede dejar el medio de pago para ese momento. */
+export const DECIDE_AT_PICKUP = "Lo decido al recoger";
 
 export interface Payment {
   method: string;
@@ -40,6 +50,7 @@ export interface OrderDraft {
   createdAt: Date;
   lines: CartLine[];
   customer: Customer;
+  fulfillment: Fulfillment;
   payment: Payment;
   comments?: string;
 }
@@ -70,11 +81,12 @@ const dateFmt = new Intl.DateTimeFormat("es-CO", {
  * Usa el formato de WhatsApp (*negrita*, _cursiva_) para que el pedido se lea de un vistazo.
  */
 export function buildOrderMessage(order: OrderDraft, deliveryNote: string): string {
-  const { customer, payment } = order;
+  const { customer, fulfillment, payment } = order;
+  const isDelivery = fulfillment.type === "delivery";
   const total = subtotal(order.lines);
   const out: string[] = [];
 
-  out.push(`*NUEVO PEDIDO A DOMICILIO* 🍔`);
+  out.push(`*NUEVO PEDIDO ${isDelivery ? "A DOMICILIO" : "PARA RECOGER"}* 🍔`);
   out.push(`Pedido *${order.code}* · ${dateFmt.format(order.createdAt)}`);
   out.push("");
   out.push("*PRODUCTOS*");
@@ -84,22 +96,24 @@ export function buildOrderMessage(order: OrderDraft, deliveryNote: string): stri
   });
   out.push("");
   out.push(`Subtotal: *${formatCOP(total)}*`);
-  out.push(`Domicilio: _${deliveryNote}_`);
+  if (isDelivery) out.push(`Domicilio: _${deliveryNote}_`);
   out.push("");
-  out.push("*DATOS DE ENTREGA*");
+  out.push(isDelivery ? "*DATOS DE ENTREGA*" : "*RECOGE EN EL LOCAL*");
   out.push(`Nombre: ${customer.name}`);
   out.push(`Teléfono: ${customer.phone}`);
-  out.push(`Dirección: ${customer.address}`);
-  out.push(`Barrio: ${customer.neighborhood}`);
-  if (customer.reference) out.push(`Referencia: ${customer.reference}`);
-  if (customer.locationUrl) out.push(`Ubicación: ${customer.locationUrl}`);
+  if (fulfillment.type === "delivery") {
+    out.push(`Dirección: ${fulfillment.address}`);
+    out.push(`Barrio: ${fulfillment.neighborhood}`);
+    if (fulfillment.reference) out.push(`Referencia: ${fulfillment.reference}`);
+    if (fulfillment.locationUrl) out.push(`Ubicación: ${fulfillment.locationUrl}`);
+  }
   out.push("");
   out.push("*PAGO*");
   out.push(`Método: ${payment.method}`);
   if (payment.cashAmount) {
     out.push(`Paga con: ${formatCOP(payment.cashAmount)}`);
     const change = payment.cashAmount - total;
-    if (change > 0) out.push(`Cambio aprox.: ${formatCOP(change)} (sin domicilio)`);
+    if (change > 0) out.push(`Cambio aprox.: ${formatCOP(change)}${isDelivery ? " (sin domicilio)" : ""}`);
   }
   if (order.comments) {
     out.push("");

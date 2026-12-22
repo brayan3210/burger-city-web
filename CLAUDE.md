@@ -4,7 +4,7 @@
 
 ## 1. Qué es
 
-Es la web pública de **Burger City Girardot** (Carrera 10 #24 Esquina, WhatsApp +57 314 388 6602). Toma como referencia el flujo de dulcesenderogirardot.com: un hero con CTA, el menú por categorías, los favoritos de la casa, los pasos para pedir y la ubicación. Los clientes arman el pedido y lo **envían por WhatsApp al local con todo ya escrito**. Solo hay **domicilios**. El sitio no procesa pagos en línea.
+Es la web pública de **Burger City Girardot** (Carrera 10 #24 Esquina, WhatsApp +57 314 388 6602). Toma como referencia el flujo de dulcesenderogirardot.com: un hero con CTA, el menú por categorías, los favoritos de la casa, los pasos para pedir y la ubicación. Los clientes arman el pedido y lo **envían por WhatsApp al local con todo ya escrito**. Hay **domicilios** y **recoger en el local** (se activa o desactiva en Ajustes). El sitio no procesa pagos en línea.
 
 Además hay un **panel administrativo** (fase 2) para cambiar precios, productos, fotos, categorías, disponibilidad y los datos del local.
 
@@ -61,6 +61,7 @@ Reglas:
 - [x] Hoja de producto: presentación (Sencilla / Con papa / Papa y gaseosa), cantidad y nota para la cocina.
 - [x] Carrito lateral: editar, quitar y ver subtotal. Barra flotante en móvil.
 - [x] Checkout: nombre, celular, dirección, barrio, referencia, **compartir ubicación (GPS → enlace de Maps)**, método de pago, «¿con cuánto pagas?» con cálculo de cambio y comentarios. Valida en línea y guarda los datos del cliente en el dispositivo.
+- [x] Recoger en el local: no pide dirección y el cliente puede elegir «Lo decido al recoger» como pago. Si elige Nequi, ve el número del local (Ajustes) con botón para copiar.
 - [x] Mensaje de WhatsApp con código de pedido `BC-XXXXX`, fecha en hora de Bogotá, productos con notas, subtotal, datos de entrega y pago.
 - [x] Carta completa cargada (59 productos, 16 categorías) desde las dos caras del menú impreso.
 
@@ -172,7 +173,7 @@ create table admins (user_id uuid primary key references auth.users(id));
 
 ## 6. Pendientes por confirmar con el local
 - Horario real (`site.ts` dice 12:00–10:00 p. m., tomado de un directorio en línea).
-- Medios de pago a domicilio: **Efectivo y Nequi** (confirmado el 22/12/2026). Falta el número de Nequi, si quieren incluirlo en el mensaje.
+- Medios de pago a domicilio: **Efectivo y Nequi** (confirmado el 22/12/2026). El número de Nequi se escribe en Ajustes. Al recoger, decide el cliente.
 - Costo del domicilio por barrio (si quieren mostrarlo).
 - Sabores de los jugos naturales.
 - Fotos reales de los productos y del local.

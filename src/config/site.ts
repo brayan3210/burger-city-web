@@ -1,6 +1,6 @@
 /**
  * Identidad del negocio y valores iniciales de los datos de contacto.
- * Con Supabase, WhatsApp, dirección, horario, medios de pago y nota del domicilio
+ * Con Supabase, WhatsApp, dirección, horario, medios de pago, domicilio y recogida
  * salen de la tabla `settings` y se editan desde /admin.
  */
 export const siteConfig = {
@@ -8,14 +8,15 @@ export const siteConfig = {
   city: "Girardot",
   tagline: "Hamburguesas artesanales cargadas de sabor",
   description:
-    "Burger City Girardot: hamburguesas, hot dogs, alitas, patacones y salchipapas. Pide a domicilio por WhatsApp en minutos.",
+    "Burger City Girardot: hamburguesas, hot dogs, alitas, patacones y salchipapas. Pide a domicilio o recoge en el local, por WhatsApp.",
   /** Número del local en formato internacional, solo dígitos (wa.me lo exige así). */
   whatsapp: "573143886602",
   address: "Carrera 10 #24 Esquina, Girardot",
-  // TODO(confirmar con el local): horario real y medios de pago aceptados.
+  // TODO(confirmar con el local): horario real.
   hours: [{ days: "Lunes a domingo", time: "12:00 m. – 10:00 p. m." }],
   paymentMethods: ["Efectivo", "Nequi"] as const,
   deliveryNote: "El valor del domicilio se confirma por WhatsApp según tu barrio.",
+  pickupNote: "Te avisamos por WhatsApp cuando esté listo.",
   /** Texto corto que va en el mensaje de WhatsApp. */
   deliveryMessageNote: "por confirmar según el barrio",
   social: {

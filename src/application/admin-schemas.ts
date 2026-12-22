@@ -53,6 +53,17 @@ export const settingsSchema = z.object({
     .max(7),
   paymentMethods: z.array(text(30, "Hay un medio de pago vacío.")).min(1, "Agrega al menos un medio de pago.").max(10),
   deliveryNote: text(160, "Escribe la nota del domicilio."),
+  acceptsPickup: z.boolean(),
+  pickupNote: text(160, "Escribe la nota para quien recoge."),
+  nequi: z
+    .object({
+      number: z
+        .string()
+        .transform((s) => s.replace(/\D/g, ""))
+        .pipe(z.string().regex(/^3\d{9}$/, "El número de Nequi debe ser un celular de 10 dígitos.")),
+      name: z.string().trim().max(60, "Máximo 60 caracteres.").optional(),
+    })
+    .optional(),
   isOpen: z.boolean(),
   heroImagePath: imagePath,
 });
