@@ -1,8 +1,16 @@
-import type { Menu, Product } from "@/domain/menu";
+import { cacheLife, cacheTag } from "next/cache";
+import type { Menu } from "@/domain/menu";
+import type { StoreSettings } from "@/domain/settings";
 import { getMenuRepository } from "@/infrastructure/menu/menu-repository";
+
+/** Etiqueta de caché de todo lo público. El panel la invalida al guardar. */
+export const MENU_TAG = "menu";
 
 /** Caso de uso: menú público ordenado y solo con productos disponibles. */
 export async function getPublicMenu(): Promise<Menu> {
+  "use cache";
+  cacheTag(MENU_TAG);
+  cacheLife("days");
   const menu = await getMenuRepository().getMenu();
   const products = menu.products.filter((p) => p.available).sort((a, b) => a.order - b.order);
   const used = new Set(products.map((p) => p.categoryId));
@@ -10,7 +18,9 @@ export async function getPublicMenu(): Promise<Menu> {
   return { categories, products };
 }
 
-export async function getFeaturedProducts(limit = 6): Promise<Product[]> {
-  const { products } = await getPublicMenu();
-  return products.filter((p) => p.featured).slice(0, limit);
+export async function getStoreSettings(): Promise<StoreSettings> {
+  "use cache";
+  cacheTag(MENU_TAG);
+  cacheLife("days");
+  return getMenuRepository().getSettings();
 }

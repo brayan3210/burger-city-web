@@ -3,18 +3,21 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, Minus, Plus, ShoppingBag, Trash2, X, PartyPopper } from "lucide-react";
+import { ArrowLeft, Clock, Minus, Plus, ShoppingBag, Trash2, X, PartyPopper } from "lucide-react";
 import { useCart } from "@/features/cart/cart-store";
 import { ProductSheet } from "@/features/menu/product-sheet";
-import { lineTotal, subtotal } from "@/domain/order";
+import { lineTotal, subtotal, type Catalog } from "@/domain/order";
+import type { StoreSettings } from "@/domain/settings";
 import { formatCOP } from "@/domain/money";
 import { CheckoutForm } from "./checkout-form";
 
 type Step = "cart" | "details" | "sent";
 
-export function CartDrawer() {
-  const { lines, isOpen, close, setQty, remove, clear } = useCart();
+export function CartDrawer({ settings, catalog }: { settings: StoreSettings; catalog: Catalog }) {
+  const { lines, isOpen, close, setQty, remove, clear, refresh } = useCart();
   const [step, setStep] = useState<Step>("cart");
+
+  useEffect(() => refresh(catalog), [refresh, catalog]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -112,9 +115,9 @@ export function CartDrawer() {
                     </motion.div>
                   )}
 
-                  {step === "details" && (
+                  {step === "details" && settings.isOpen && (
                     <motion.div key="details" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}>
-                      <CheckoutForm lines={lines} onSent={() => setStep("sent")} />
+                      <CheckoutForm lines={lines} settings={settings} onSent={() => setStep("sent")} />
                     </motion.div>
                   )}
 
@@ -149,9 +152,24 @@ export function CartDrawer() {
                     <span className="text-smoke">Subtotal</span>
                     <span className="font-display text-2xl text-cream">{formatCOP(subtotal(lines))}</span>
                   </div>
-                  <button type="button" onClick={() => setStep("details")} className="min-h-14 w-full cursor-pointer rounded-2xl bg-ketchup text-lg font-extrabold text-white transition-colors hover:bg-ketchup-deep">
-                    Continuar
-                  </button>
+                  {settings.isOpen ? (
+                    <button type="button" onClick={() => setStep("details")} className="min-h-14 w-full cursor-pointer rounded-2xl bg-ketchup text-lg font-extrabold text-white transition-colors hover:bg-ketchup-deep">
+                      Continuar
+                    </button>
+                  ) : (
+                    <div role="status" className="flex gap-3 rounded-2xl border border-gold/50 bg-gold/10 p-4">
+                      <Clock className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden />
+                      <div>
+                        <p className="font-bold text-gold">Ahora estamos cerrados</p>
+                        <p className="text-sm text-cream/85">Tu pedido queda guardado. Atendemos:</p>
+                        {settings.hours.map((h) => (
+                          <p key={h.days} className="text-sm text-cream/85">
+                            {h.days}: {h.time}
+                          </p>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </footer>
               )}
             </motion.aside>

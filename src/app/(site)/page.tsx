@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getPublicMenu } from "@/application/get-menu";
+import { getPublicMenu, getStoreSettings } from "@/application/get-menu";
 import { minPrice } from "@/domain/menu";
 import { Hero } from "@/features/home/hero";
 import { Marquee } from "@/features/home/marquee";
@@ -11,7 +11,7 @@ import { SectionHeading } from "@/features/home/section-heading";
 import { ProductCard } from "@/features/menu/product-card";
 
 export default async function HomePage() {
-  const menu = await getPublicMenu();
+  const [menu, settings] = await Promise.all([getPublicMenu(), getStoreSettings()]);
   const byId = new Map(menu.categories.map((c) => [c.id, c]));
   const featured = menu.products.filter((p) => p.featured).slice(0, 6);
   const tiles = menu.categories.map((category) => {
@@ -21,7 +21,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero />
+      <Hero image={settings.heroImage} />
       <Marquee />
       <CategoriesGrid tiles={tiles} />
 
@@ -40,7 +40,7 @@ export default async function HomePage() {
       </section>
 
       <HowToOrder />
-      <Location />
+      <Location settings={settings} />
     </>
   );
 }

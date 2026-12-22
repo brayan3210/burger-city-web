@@ -2,10 +2,11 @@
 
 import { motion } from "motion/react";
 import { Clock, MapPin, Navigation } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { mapsUrl } from "@/config/site";
+import { formatPhone, type StoreSettings } from "@/domain/settings";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
-export function Location() {
+export function Location({ settings }: { settings: StoreSettings }) {
   return (
     <section id="ubicacion" aria-labelledby="loc-title" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-28 sm:px-6">
       <motion.div
@@ -25,9 +26,9 @@ export function Location() {
             </h2>
             <ul className="mt-6 space-y-3 text-lg text-white/90">
               <li className="flex items-start gap-3">
-                <MapPin className="mt-1 h-5 w-5 shrink-0" aria-hidden /> {siteConfig.address}
+                <MapPin className="mt-1 h-5 w-5 shrink-0" aria-hidden /> {settings.address}
               </li>
-              {siteConfig.hours.map((h) => (
+              {settings.hours.map((h) => (
                 <li key={h.days} className="flex items-start gap-3">
                   <Clock className="mt-1 h-5 w-5 shrink-0" aria-hidden /> {h.days}: {h.time}
                 </li>
@@ -35,10 +36,10 @@ export function Location() {
             </ul>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row md:justify-end">
-            <a href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-ink px-7 font-bold text-white transition-transform hover:-translate-y-0.5">
-              <WhatsAppIcon className="h-5 w-5 text-[#25D366]" /> {siteConfig.whatsappDisplay}
+            <a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-ink px-7 font-bold text-white transition-transform hover:-translate-y-0.5">
+              <WhatsAppIcon className="h-5 w-5 text-[#25D366]" /> {formatPhone(settings.whatsapp)}
             </a>
-            <a href={siteConfig.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-white px-7 font-bold text-ink transition-transform hover:-translate-y-0.5">
+            <a href={mapsUrl(settings.address)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-white px-7 font-bold text-ink transition-transform hover:-translate-y-0.5">
               <Navigation className="h-5 w-5" aria-hidden /> Cómo llegar
             </a>
           </div>

@@ -6,6 +6,7 @@ import clsx from "clsx";
 import { siteConfig } from "@/config/site";
 import { buildOrderMessage, buildWhatsAppUrl, generateOrderCode, subtotal, type CartLine } from "@/domain/order";
 import { formatCOP } from "@/domain/money";
+import type { StoreSettings } from "@/domain/settings";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 
 interface FormState {
@@ -27,7 +28,7 @@ const empty: FormState = {
   address: "",
   neighborhood: "",
   reference: "",
-  method: siteConfig.paymentMethods[0],
+  method: "",
   cashAmount: "",
   comments: "",
   locationUrl: "",
@@ -48,14 +49,18 @@ function validate(f: FormState, total: number): Errors {
   return e;
 }
 
-export function CheckoutForm({ lines, onSent }: { lines: CartLine[]; onSent: () => void }) {
+export function CheckoutForm({ lines, settings, onSent }: { lines: CartLine[]; settings: StoreSettings; onSent: () => void }) {
   // Recuerda los datos de entrega en este dispositivo para el próximo pedido.
   const [form, setForm] = useState<FormState>(() => {
+    const methods = settings.paymentMethods;
+    const initial = { ...empty, method: methods[0] };
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? { ...empty, ...JSON.parse(saved), comments: "", cashAmount: "", locationUrl: "" } : empty;
+      const saved: Partial<FormState> = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}");
+      // El medio de pago guardado puede haber dejado de aceptarse.
+      const method = saved.method && methods.includes(saved.method) ? saved.method : initial.method;
+      return { ...initial, ...saved, method, comments: "", cashAmount: "", locationUrl: "" };
     } catch {
-      return empty;
+      return initial;
     }
   });
   const [errors, setErrors] = useState<Errors>({});
@@ -110,7 +115,7 @@ export function CheckoutForm({ lines, onSent }: { lines: CartLine[]; onSent: () 
       const { name, phone, address, neighborhood, reference, method } = form;
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ name, phone, address, neighborhood, reference, method }));
     } catch {}
-    window.open(buildWhatsAppUrl(siteConfig.whatsapp, message), "_blank", "noopener,noreferrer");
+    window.open(buildWhatsAppUrl(settings.whatsapp, message), "_blank", "noopener,noreferrer");
     onSent();
   };
 
@@ -162,7 +167,7 @@ export function CheckoutForm({ lines, onSent }: { lines: CartLine[]; onSent: () 
       <fieldset>
         <legend className="mb-2 text-sm font-semibold text-cream">Método de pago</legend>
         <div className="grid grid-cols-2 gap-2">
-          {siteConfig.paymentMethods.map((m) => (
+          {settings.paymentMethods.map((m) => (
             <label key={m} className={clsx("flex min-h-11 cursor-pointer items-center justify-center rounded-xl border text-sm font-semibold transition-colors", form.method === m ? "border-gold bg-gold/10 text-gold" : "border-line text-cream/80 hover:border-smoke")}>
               <input type="radio" name="method" value={m} checked={form.method === m} onChange={set("method")} className="sr-only" />
               {m}
@@ -183,7 +188,7 @@ export function CheckoutForm({ lines, onSent }: { lines: CartLine[]; onSent: () 
       <button type="submit" className="flex min-h-14 w-full cursor-pointer items-center justify-center gap-3 rounded-2xl bg-[#25D366] px-6 text-lg font-extrabold text-ink shadow-lg shadow-[#25D366]/25 transition-transform hover:-translate-y-0.5">
         <WhatsAppIcon className="h-6 w-6" /> Enviar pedido · {formatCOP(total)}
       </button>
-      <p className="text-center text-xs text-smoke">{siteConfig.deliveryNote}</p>
+      <p className="text-center text-xs text-smoke">{settings.deliveryNote}</p>
     </form>
   );
 }
