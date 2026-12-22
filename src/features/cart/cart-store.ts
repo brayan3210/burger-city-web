@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { lineKey, type CartLine } from "@/domain/order";
+import { lineKey, refreshLines, type CartLine, type Catalog } from "@/domain/order";
 import type { Product, Variant } from "@/domain/menu";
 
 interface CartState {
@@ -14,6 +14,8 @@ interface CartState {
   setQty: (key: string, qty: number) => void;
   remove: (key: string) => void;
   clear: () => void;
+  /** Pone el carrito guardado al día con la carta actual. */
+  refresh: (catalog: Catalog) => void;
   open: () => void;
   close: () => void;
 }
@@ -52,6 +54,7 @@ export const useCart = create<CartState>()(
         })),
       remove: (key) => set((s) => ({ lines: s.lines.filter((l) => l.key !== key) })),
       clear: () => set({ lines: [] }),
+      refresh: (catalog) => set((s) => ({ lines: refreshLines(s.lines, catalog) })),
       open: () => set({ isOpen: true }),
       close: () => set({ isOpen: false }),
     }),

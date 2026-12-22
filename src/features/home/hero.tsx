@@ -9,7 +9,7 @@ import { Beef, Bike, ChevronDown, Package } from "lucide-react";
 const cravings = ["una burger", "un patacón", "unas alitas", "una salchipapa", "un perro"];
 const ease = [0.16, 1, 0.3, 1] as const;
 
-export function Hero() {
+export function Hero({ image = "/products/burger-hero.png" }: { image?: string }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 20 });
@@ -106,7 +106,7 @@ export function Hero() {
               className="h-full w-full"
             >
               <motion.div animate={{ y: [0, -14, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }} className="relative h-full w-full">
-                <Image src="/products/burger-hero.png" alt="Hamburguesa con queso, tomate y lechuga de Burger City" fill priority sizes="(min-width: 1024px) 40vw, 90vw" className="object-contain drop-shadow-[0_40px_50px_rgba(0,0,0,0.65)]" />
+                <Image src={image} alt="Hamburguesa con queso, tomate y lechuga de Burger City" fill priority sizes="(min-width: 1024px) 40vw, 90vw" className="object-contain drop-shadow-[0_40px_50px_rgba(0,0,0,0.65)]" />
               </motion.div>
             </motion.div>
           </motion.div>

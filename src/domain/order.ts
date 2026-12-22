@@ -12,6 +12,13 @@ export interface CartLine {
   note?: string;
 }
 
+/** Precios vigentes por presentación, para poner al día un carrito guardado. */
+export type Catalog = Record<string, Pick<CartLine, "name" | "variantLabel" | "unitPrice">>;
+
+/** Quita lo que ya no se vende y actualiza nombres y precios. */
+export const refreshLines = (lines: CartLine[], catalog: Catalog): CartLine[] =>
+  lines.flatMap((l) => (catalog[l.variantId] ? [{ ...l, ...catalog[l.variantId] }] : []));
+
 export interface Customer {
   name: string;
   phone: string;

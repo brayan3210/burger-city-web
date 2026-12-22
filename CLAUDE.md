@@ -40,7 +40,10 @@ src/
     cart/                      ← store de Zustand
     checkout/                  ← CartDrawer (3 pasos) + CheckoutForm
   components/layout|ui/        ← navbar, footer, providers, íconos
-  app/                         ← rutas: /  y  /menu   (fase 2: /admin/**)
+    admin/                     ← pantallas y Server Actions del panel
+  proxy.ts                     ← renueva la sesión y protege /admin (primera barrera)
+  app/(site)/                  ← rutas públicas: /  y  /menu
+  app/admin/                   ← /admin/login y (panel): productos, categorías, ajustes
 ```
 
 Reglas:
@@ -82,7 +85,15 @@ Paga con: $ 50.000
 Cambio aprox.: $ 21.100 (sin domicilio)
 ```
 
-## 4. Fase 2 — Panel administrativo (siguiente tarea)
+## 4. Fase 2 — Panel administrativo (lista)
+
+> Hecha el 22/12/2026. Proyecto de Supabase `burger-city-girardot` (us-east-1). El SQL definitivo está en `supabase/migrations/`; lo de abajo es el diseño original.
+>
+> Cambios frente al plan:
+> - Las lecturas públicas usan `"use cache"` con la etiqueta `menu`, y las acciones llaman a `updateTag` en vez de `revalidatePath` (el proyecto usa `cacheComponents`).
+> - No se usa la clave `service_role`: la carga inicial es `supabase/seed.sql`, generado con `npm run seed:generate`.
+> - Crear y editar productos, y ordenar, son funciones de Postgres (`save_product`, `reorder_*`) para que cada cambio sea atómico.
+> - `/api/keepalive` + `vercel.json` evitan que Supabase Free pause la base.
 
 ### Modelo de datos (Supabase / Postgres)
 
@@ -152,9 +163,9 @@ create table admins (user_id uuid primary key references auth.users(id));
 
 ## 5. Despliegue y costos
 
-- **Vercel**: conectar el repositorio de GitHub y desplegar. Variables: `NEXT_PUBLIC_SITE_URL` y, en la fase 2, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y `SUPABASE_SERVICE_ROLE_KEY` (esta última solo en el servidor y solo para el seed).
+- **Vercel**: conectar el repositorio de GitHub y desplegar. Variables: `NEXT_PUBLIC_SITE_URL` y, en la fase 2, `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` (clave publicable).
 - ⚠️ **El plan Hobby (gratis) de Vercel es solo para uso personal y no comercial.** Una web de un negocio entra como comercial según sus términos, y lo correcto sería el plan Pro (USD 20 al mes). Opciones para no pagar hosting: (a) usar Hobby mientras se desarrolla y decidir antes de publicar, o (b) desplegar en Cloudflare Workers con el adaptador OpenNext. El código no cambia en ninguno de los dos casos.
-- **Supabase Free**: pausa el proyecto tras 1 semana sin actividad en la base de datos. Como la web pública es estática y casi no consulta la base, hay que agregar un **cron diario** (`vercel.json` → `/api/keepalive` que hace un `select` liviano) para que no se pause.
+- **Supabase Free**: pausa el proyecto tras 1 semana sin actividad en la base de datos. Como la web pública es estática y casi no consulta la base, hay un **cron diario** (`vercel.json` → `/api/keepalive` que hace un `select` liviano) para que no se pause.
 - **Dominio**: se compra fuera (por ejemplo un `.com`, que suele costar alrededor de USD 10–15 al año) y se apunta a Vercel con un registro `A` o `CNAME`. Sin dominio, la web queda gratis en `*.vercel.app`.
 
 ## 6. Pendientes por confirmar con el local

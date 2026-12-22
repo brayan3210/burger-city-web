@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { getPublicMenu } from "@/application/get-menu";
+import { getPublicMenu, getStoreSettings } from "@/application/get-menu";
 import { MenuView } from "@/features/menu/menu-view";
-import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Menú y domicilios",
@@ -9,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default async function MenuPage() {
-  const menu = await getPublicMenu();
+  const [menu, settings] = await Promise.all([getPublicMenu(), getStoreSettings()]);
   return (
     <div className="pb-24 pt-24 sm:pt-28">
       <header className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
@@ -18,7 +17,7 @@ export default async function MenuPage() {
           Arma tu <span className="text-ketchup">pedido</span>
         </h1>
         <p className="mt-4 max-w-xl text-smoke">
-          Elige, personaliza y envía. Te llega a WhatsApp con todo escrito. {siteConfig.deliveryNote}
+          Elige, personaliza y envía. Te llega a WhatsApp con todo escrito. {settings.deliveryNote}
         </p>
       </header>
       <MenuView menu={menu} />
