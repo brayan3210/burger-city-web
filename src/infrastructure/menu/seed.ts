@@ -47,12 +47,12 @@ const raw: Seed[] = [
   { id: "ranchera", categoryId: "c-premium", name: "Ranchera",
     description: "Carne de res, tocineta, nachos, salsa de la casa, tomate, lechuga, cebolla, queso mozzarella y picante.",
     variants: combo3("ranchera", 22900, 28900, 32400) },
-  { id: "mega-burger", categoryId: "c-premium", name: "Mega Burger", badges: ["favorito"], featured: true,
+  { id: "mega-burger", categoryId: "c-premium", name: "Mega Burger", badges: ["favorito"], featured: true, image: "/products/mega-burger.webp",
     description: "Carne de res, jamón, tocineta, trozos de lomo fino, trozos de pechuga, salchicha, lechuga, cebolla y tomate.",
     variants: combo3("mega", 22900, 28900, 32400) },
 
   // ── Burgers especiales ───────────────────────────────────────────
-  { id: "patacon-burger", categoryId: "c-especiales", name: "Patacón", badges: ["favorito"], featured: true,
+  { id: "patacon-burger", categoryId: "c-especiales", name: "Patacón", badges: ["favorito"], featured: true, image: "/products/patacon-burger.webp",
     description: "Patacón, carne de res, carne desmechada, jamón, tocineta, papas chip, lechuga, tomate y cebolla.",
     variants: combo3("patacon", 22200, 28200, 31700) },
   { id: "criolla", categoryId: "c-especiales", name: "Criolla",
@@ -68,7 +68,7 @@ const raw: Seed[] = [
   // ── Burgers dobles ───────────────────────────────────────────────
   { id: "doble-americana", categoryId: "c-dobles", name: "Doble Americana",
     description: "6 tocinetas, doble carne, doble queso y vegetales.", variants: combo3("dobleam", 27200, 33200, 36700) },
-  { id: "burger-mixta", categoryId: "c-dobles", name: "Burger Mixta", featured: true,
+  { id: "burger-mixta", categoryId: "c-dobles", name: "Burger Mixta", featured: true, image: "/products/burger-mixta.webp",
     description: "Carne de res, pollo apanado, doble tocineta, doble queso y vegetales.", variants: combo3("mixta", 27200, 33200, 36700) },
   { id: "big-burger", categoryId: "c-dobles", name: "Big Burger",
     description: "Doble tocineta, doble carne, doble queso, doble jamón y vegetales.", variants: combo3("big", 27200, 33200, 36700) },
@@ -76,7 +76,7 @@ const raw: Seed[] = [
     description: "Pollo apanado, doble queso, doble jamón y vegetales.", variants: combo3("doblech", 27200, 33200, 36700) },
 
   // ── Burger triple ────────────────────────────────────────────────
-  { id: "triple-burger", categoryId: "c-triple", name: "Triple Burger", featured: true,
+  { id: "triple-burger", categoryId: "c-triple", name: "Triple Burger", featured: true, image: "/products/triple-burger.webp",
     description: "Triple carne de res, triple tocineta, triple queso, tomate, lechuga y cebolla.", variants: combo3("triple", 29900, 34900, 37900) },
   { id: "triple-mixta", categoryId: "c-triple", name: "Triple Mixta",
     description: "Tres porciones de res o pollo apanado (combínalo a tu gusto), queso y vegetales.", variants: combo3("triplemix", 29900, 34900, 37900) },
@@ -94,7 +94,7 @@ const raw: Seed[] = [
   { id: "perros-x2", categoryId: "c-combos", name: "Perros x2", description: "2 hot dogs clásicos.", variants: single("perrosx2", 22900, "Combo") },
   { id: "burger-alitas", categoryId: "c-combos", name: "Burger Alitas",
     description: "6 alas + 2 burgers clásicas + 1 tazón de papas + 1 gaseosa 1.5 L.", variants: single("burgeralitas", 55900, "Combo") },
-  { id: "combo-fantastico", categoryId: "c-combos", name: "Combo Fantástico", featured: true,
+  { id: "combo-fantastico", categoryId: "c-combos", name: "Combo Fantástico", featured: true, image: "/products/combo-fantastico.webp",
     description: "4 burgers especiales + 1 tazón de papas + gaseosa 1.5 L.", variants: single("fantastico", 71900, "Combo") },
   { id: "combo-amigos", categoryId: "c-combos", name: "Combo Amigos",
     description: "4 burgers o perros clásicos + 1 tazón de papas + gaseosa 1.5 L.", variants: single("amigos", 56900, "Combo") },
@@ -151,7 +151,7 @@ const raw: Seed[] = [
     description: "350 g de churrasco a la parrilla, papas a la francesa y ensalada.", variants: single("churrasco", 36900) },
   { id: "pechuga", categoryId: "c-plancha", name: "Pechuga",
     description: "Pechuga a la plancha con papas a la francesa y ensalada.", variants: single("pechuga", 31900) },
-  { id: "picada-americana", categoryId: "c-plancha", name: "Picada Americana para 2", featured: true,
+  { id: "picada-americana", categoryId: "c-plancha", name: "Picada Americana para 2", featured: true, image: "/products/picada-americana.webp",
     description: "Costillas, trozos de churrasco y pechuga, 4 aros de cebolla, papa a la francesa, maíz tierno, chorizo, champiñones salteados, cebolla y pimentón salteado.",
     variants: single("picada", 53900) },
 
