@@ -25,15 +25,21 @@
 
 No se procesan pagos en línea.
 
+> Las fotos de comida son de referencia, generadas con IA, mientras llegan las del local. Las de productos se cambian desde el panel; las de categorías, en `src/config/category-art.ts`.
+
 ## Capturas
+
+| Categorías | Favoritos |
+|---|---|
+| ![Categorías](docs/capturas/categorias.jpg) | ![Favoritos](docs/capturas/favoritos.jpg) |
 
 | Carta | Producto |
 |---|---|
 | ![Carta](docs/capturas/menu.jpg) | ![Producto](docs/capturas/producto.jpg) |
 
-| Portada en móvil | Pedido | Datos de entrega |
-|---|---|---|
-| ![Portada en móvil](docs/capturas/movil-inicio.jpg) | ![Pedido](docs/capturas/movil-pedido.jpg) | ![Datos de entrega](docs/capturas/movil-entrega.jpg) |
+| Portada en móvil | Carta | Pedido | Datos de entrega |
+|---|---|---|---|
+| ![Portada en móvil](docs/capturas/movil-inicio.jpg) | ![Carta en móvil](docs/capturas/movil-menu.jpg) | ![Pedido](docs/capturas/movil-pedido.jpg) | ![Datos de entrega](docs/capturas/movil-entrega.jpg) |
 
 | Panel: productos | Panel: editar | Panel: ajustes |
 |---|---|---|
